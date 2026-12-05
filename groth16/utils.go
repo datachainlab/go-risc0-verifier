@@ -3,19 +3,7 @@ package groth16
 import (
 	"crypto"
 	"encoding/binary"
-	"math/big"
 )
-
-func parseBigInt(s string) [32]byte {
-	var bi big.Int
-	_, ok := bi.SetString(s, 10)
-	if !ok {
-		panic("failed to parse big.Int")
-	}
-	var u256 [32]byte
-	copy(u256[:], bi.Bytes())
-	return u256
-}
 
 func sha256(input []byte) [32]byte {
 	var hash [32]byte

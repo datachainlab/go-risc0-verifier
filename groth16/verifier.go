@@ -23,6 +23,10 @@ func VerifyRISC0SealBySelector(selector [4]byte, seal []byte, imageID [32]byte, 
 }
 
 func verifyIntegrity(params risc0.VerifierParameters, seal []byte, claimDigest [32]byte) error {
+	vk, err := getVerifyingKey(params)
+	if err != nil {
+		return fmt.Errorf("invalid verifying key: %w", err)
+	}
 	proof, err := decodeSeal(seal)
 	if err != nil {
 		return fmt.Errorf("failed to decode seal: %w", err)
@@ -37,5 +41,5 @@ func verifyIntegrity(params risc0.VerifierParameters, seal []byte, claimDigest [
 	pubSignals[2] = new(big.Int).SetBytes(claim0[:])
 	pubSignals[3] = new(big.Int).SetBytes(claim1[:])
 	pubSignals[4] = new(big.Int).SetBytes(reverseByteOrderUint256(params.BN254ControlID))
-	return verifyGroth16(&_vk, *proof, pubSignals)
+	return verifyGroth16(vk, *proof, pubSignals)
 }
